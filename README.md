@@ -1,36 +1,67 @@
-# NEC IMS UI Kit
+# IMS UI Review Skill & React UI Kit
 
-Shared, versioned React UI package derived from the current `Institute_management_system` design system. It contains the original visual primitives, assets and interactive component gallery, with portable adapters for independent module repositories.
+Use `ims-ui-review` to check IMS screens for layout, accessibility and interaction problems. The optional React 18 package provides the shared components. You can use both without access to the main IMS repository.
 
-## Install the skill once for all local projects
+## Install the skill once
 
-Extract the team ZIP anywhere and open a terminal in the extracted folder. With Node.js installed, run:
+With Git and Node.js installed, run these commands from the folder where you keep your projects.
 
 ```sh
+git clone https://github.com/HariraamOx7/ui-skill-ims.git
+cd ui-skill-ims
 node setup-ims.cjs --global
 ```
 
-This offline command copies the skill and guide into your home folder under `.agents/skills/ims-ui-review` (Codex CLI/IDE and Antigravity) and `.claude/skills/ims-ui-review` (Claude Code). It leaves the current project and npm dependencies untouched. Each developer runs it once per user account on each computer. Start a fresh session and try `$ims-ui-review` in Codex CLI/IDE or `/ims-ui-review` in Claude Code or Antigravity.
+**Already cloned or downloaded the ZIP?** Open the folder containing `setup-ims.cjs` and run only the last command. No `npm install` is needed for the skill. The installer copies the guide, checklist and test template to your personal skill folders. It leaves project dependencies unchanged.
 
-If the skill is already available from a project, avoid installing another project copy. For the React components alone, keep the supplied archive in the frontend's vendor folder and run `npm install ./vendor/ims-ui-kit-0.1.3.tgz` there. Existing project copies or Antigravity's own personal copy can take precedence. Verify the active copy if instructions differ.
+## Try a review
 
-For upgrades, back up any changed copies outside the skill directories before replacing them. To uninstall, remove only the two personal ims-ui-review folders created by this installer. The installer preserves differing files and leaves unrelated skills alone.
+Open your own module in a fresh agent session. Choose the command for your tool.
 
-## Install in a separate React 18 module
+| Tool | Example prompt |
+| --- | --- |
+| Codex CLI or IDE | `$ims-ui-review Review the Fees dashboard at mobile and desktop widths. Report issues without editing files.` |
+| Claude Code | `/ims-ui-review Check keyboard navigation in the admission form. Report issues without editing files.` |
+| Antigravity | `/ims-ui-review Review the Library register at 375px. Check whether row actions are visible.` |
 
-Extract the entire team ZIP directly into `vendor` beside the frontend's `package.json`. Leave the .tgz inside it unopened. From that frontend directory run one command.
+To request a fix, specify the page and what must stay unchanged. For example, ask the agent to fix clipped table actions while preserving the payment flow. See [RULES.md](RULES.md) for more examples.
+
+### Installation scope and updates
+
+- **Global** installs under `~/.agents/skills/ims-ui-review` for Codex and Antigravity and `~/.claude/skills/ims-ui-review` for Claude Code. Run once per user account on each computer.
+- **One project only** uses the current working directory. From your module root, run `node ../ui-skill-ims/setup-ims.cjs --skills-only` if the two repositories are siblings. Adjust the script path if needed.
+- **Update** by running `git pull --ff-only` in the clone and rerunning the installer. It preserves differing files. If a conflict is reported, review and move the old skill folders to a backup outside the discovery paths before retrying.
+- **Uninstall** by removing only the two installed `ims-ui-review` folders. If a different version still appears, check for project copies or an Antigravity-specific copy.
+
+## Optional React 18 components
+
+The global skill provides design guidance. Install the component package separately in each frontend that imports it.
+
+### From a GitHub clone
+
+The clone and GitHub's automatic source ZIP contain the kit source. To create the npm archive from the checked-in build, run this in the repository root.
+
+```sh
+npm pack
+```
+
+Copy the resulting `ims-ui-kit-0.1.3.tgz` into your frontend's `vendor` folder beside `package.json`. From the frontend root, run the following command.
+
+```sh
+npm install ./vendor/ims-ui-kit-0.1.3.tgz
+```
+
+Keep the archive, package.json and package-lock.json together in the module repository so teammates and CI can run `npm ci`. Check that ignore rules allow the archive.
+
+### From a prepared team ZIP
+
+Use this option for a project-local skill plus the components. The prepared ZIP includes the npm archive. Extract its contents directly into the frontend's `vendor` folder. Confirm that `vendor/setup-ims.cjs` and `vendor/ims-ui-kit-0.1.3.tgz` exist. Run this from the frontend root, one level above `vendor`.
 
 ```sh
 node vendor/setup-ims.cjs
 ```
 
-This installs `ims-ui-kit-0.1.3.tgz` through npm and adds the project skill in .agents/skills and .claude/skills. No IMS checkout or manual rules prompt is needed. npm requires the normal dependency registry or cache. For just the skill, run `node vendor/setup-ims.cjs --skills-only` instead. That works offline without npm or React.
-
-Open this project in a new agent session. Use `$ims-ui-review` in Codex CLI or IDE, or `/ims-ui-review` in Claude Code and Antigravity. See [RULES.md](RULES.md) for examples and troubleshooting.
-
-Commit both project skill directories, the vendor folder, `package.json` and `package-lock.json` together in your private module repository. Check that Git includes the archive even if your ignore rules exclude `*.tgz`. Other developers and CI can then run `npm ci` directly. For upgrades, follow the upgrade instructions in RULES.md.
-
-The installed guide is `node_modules/ims-ui-kit/DESIGN.md`. See [review skill setup](#use-the-ims-ui-review-skill) below. The gallery and source development commands are optional for module developers.
+If you already installed the global skill, use the npm command above to avoid duplicate skill copies.
 
 ## Connect the kit to your app
 
@@ -119,7 +150,7 @@ The [visual test guide](skills/ims-ui-review/references/visual-tests.md) explain
 ## For maintainers with the source checkout
 
 ```powershell
-cd ims-ui-kit
+cd ui-skill-ims
 npm ci
 npm run dev
 ```
