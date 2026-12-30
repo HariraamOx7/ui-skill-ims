@@ -1,0 +1,870 @@
+/*
+ * Shared UI theme following shadcn/ui (new-york) with the IMS brand blue.
+ * Covers: alert dialog + toast (SweetAlert2), toasts (react-hot-toast),
+ * native checkbox / select / progress / date inputs, enter animations.
+ * Visual only. Global element rules use :where() so page classes win.
+ */
+
+:root:root {
+  --ui-background: #ffffff;
+  --ui-foreground: #172033;
+  --ui-primary: #1d2560;
+  --ui-primary-hover: #161c48;
+  --ui-primary-soft: #e6e7ee;
+  --ui-primary-foreground: #ffffff;
+  --ui-muted: #f1f5f9;
+  --ui-muted-foreground: #5c5c5c;
+  --ui-accent: #f1f5f9;
+  --ui-border: #e2e8f0;
+  --ui-ring: #1d2560;
+  --ui-ring-50: rgb(29 37 96 / 0.25);
+  --ui-destructive: #b3261e;
+  --ui-radius: 0.625rem;
+  --ui-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* SweetAlert2 -> AlertDialog */
+  --swal2-backdrop: rgb(0 0 0 / 0.5);
+  --swal2-backdrop-transition: background-color 0.15s ease;
+  --swal2-width: 28rem;
+  --swal2-padding: 1.5rem;
+  --swal2-border-radius: var(--ui-radius);
+  --swal2-border: 1px solid var(--ui-border);
+  --swal2-background: var(--ui-background);
+  --swal2-color: var(--ui-muted-foreground);
+  --swal2-show-animation: ui-dialog-in 0.2s ease-out;
+  --swal2-hide-animation: ui-dialog-out 0.15s ease-in forwards;
+  --swal2-title-padding: 0;
+  --swal2-html-container-padding: 0;
+  --swal2-actions-margin: 0;
+  --swal2-actions-padding: 0;
+  --swal2-actions-width: 100%;
+  --swal2-actions-justify-content: flex-start;
+  --swal2-confirm-button-background-color: var(--ui-primary);
+  --swal2-confirm-button-color: var(--ui-primary-foreground);
+  --swal2-confirm-button-border-radius: 0.5rem;
+  --swal2-deny-button-background-color: var(--ui-destructive);
+  --swal2-deny-button-border-radius: 0.5rem;
+  --swal2-cancel-button-background-color: var(--ui-background);
+  --swal2-cancel-button-color: var(--ui-foreground);
+  --swal2-cancel-button-border-radius: 0.5rem;
+  --swal2-action-button-focus-box-shadow: 0 0 0 3px var(--ui-ring-50);
+  --swal2-input-background: var(--ui-background);
+  --swal2-input-border: 1px solid var(--ui-border);
+  --swal2-input-border-radius: 0.5rem;
+  --swal2-input-box-shadow: var(--ui-shadow-xs);
+  --swal2-input-focus-border: 1px solid var(--ui-ring);
+  --swal2-input-focus-box-shadow: 0 0 0 3px var(--ui-ring-50);
+  --swal2-validation-message-background: transparent;
+  --swal2-validation-message-color: var(--ui-destructive);
+  --swal2-timer-progress-bar-background: rgb(29 37 96 / 0.35);
+  --swal2-footer-border-color: var(--ui-border);
+  --swal2-footer-color: var(--ui-muted-foreground);
+  --swal2-close-button-color: var(--ui-foreground);
+  --swal2-toast-border: 1px solid #e2e8f0;
+  --swal2-toast-box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  --swal2-toast-show-animation: ui-toast-in 0.4s cubic-bezier(0.21, 1.02, 0.73, 1);
+  --swal2-toast-hide-animation: ui-toast-out 0.2s ease-in forwards;
+}
+
+/* ---------- Enter animations (tailwindcss-animate subset) ---------- */
+
+@keyframes ui-enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+      scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1));
+  }
+}
+
+.animate-in {
+  animation: ui-enter 150ms ease-out;
+}
+
+.fade-in-0 {
+  --tw-enter-opacity: 0;
+}
+
+.zoom-in-95 {
+  --tw-enter-scale: 0.95;
+}
+
+.slide-in-from-bottom-4 {
+  --tw-enter-translate-y: 1rem;
+}
+
+@keyframes ui-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes ui-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ui-toast-from, -100%));
+  }
+}
+
+@keyframes ui-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--ui-toast-from, -100%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .swal2-container .swal2-popup {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* ---------- Alert dialog (SweetAlert2 modal) ---------- */
+
+.swal2-container.swal2-backdrop-show {
+  backdrop-filter: none;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) {
+  max-width: calc(100% - 2rem);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: 0.375rem;
+  text-align: left;
+  color: var(--ui-muted-foreground);
+  box-shadow: var(--ui-shadow-lg);
+  font-family: inherit;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) > * {
+  margin: 0;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-title {
+  grid-column: 1 / -1;
+  max-width: 100%;
+  color: var(--ui-foreground);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: -0.015em;
+  text-align: left;
+  word-break: break-word;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-html-container {
+  grid-column: 1 / -1;
+  width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  font-weight: 400;
+  color: var(--ui-muted-foreground);
+  text-align: left;
+  word-break: break-word;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-input,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-file,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-textarea,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-select,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-radio,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-checkbox,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-range,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-validation-message,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-actions,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-footer,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-image,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-progress-steps {
+  grid-column: 1 / -1;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-input,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-select,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-textarea,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-file {
+  width: 100%;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ui-foreground);
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-input,
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-select {
+  height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-textarea {
+  min-height: 4rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.swal2-container .swal2-popup .swal2-input::placeholder,
+.swal2-container .swal2-popup .swal2-textarea::placeholder {
+  color: var(--ui-muted-foreground);
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-validation-message {
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.swal2-container .swal2-popup .swal2-validation-message::before {
+  display: none;
+}
+
+/* Footer: Cancel (outline) then Action, right aligned */
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-actions {
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-actions .swal2-loader {
+  margin: 0;
+  border-color: var(--ui-primary) transparent var(--ui-primary) transparent;
+}
+
+.swal2-container .swal2-popup .swal2-styled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  box-shadow: var(--ui-shadow-xs);
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.swal2-container .swal2-popup .swal2-styled:focus,
+.swal2-container .swal2-popup .swal2-styled:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-shadow-xs);
+}
+
+.swal2-container .swal2-popup .swal2-styled:focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-background), 0 0 0 4px var(--ui-ring-50);
+}
+
+.swal2-container .swal2-popup .swal2-styled.swal2-confirm {
+  border: 1px solid transparent;
+  background-color: var(--ui-primary) !important;
+  color: var(--ui-primary-foreground) !important;
+}
+
+.swal2-container .swal2-popup .swal2-styled.swal2-confirm:hover {
+  background-color: var(--ui-primary-hover) !important;
+}
+
+/* Destructive actions: callers passing a red confirm colour (inline CSS variable) */
+.swal2-container .swal2-popup .swal2-styled.swal2-confirm:is(
+    [style*='color: #ef4444' i],
+    [style*='color: #d33;' i],
+    [style*='color: #dd3333' i],
+    [style*='color: #dc2626' i],
+    [style*='color: #ff4d4f' i],
+    [style*='color: #f44336' i],
+    [style*='color: #e53e3e' i],
+    [style*='color: #b91c1c' i],
+    [style*='color: #b3261e' i],
+    [style*='color: red' i],
+    [style*='rgb(239, 68, 68)'],
+    [style*='rgb(221, 51, 51)'],
+    [style*='rgb(220, 38, 38)']
+  ),
+.swal2-container .swal2-popup .swal2-styled.swal2-deny {
+  background-color: var(--ui-destructive) !important;
+  color: #ffffff !important;
+}
+
+.swal2-container .swal2-popup .swal2-styled.swal2-confirm:is(
+    [style*='color: #ef4444' i],
+    [style*='color: #d33;' i],
+    [style*='color: #dd3333' i],
+    [style*='color: #dc2626' i],
+    [style*='color: #ff4d4f' i],
+    [style*='color: #f44336' i],
+    [style*='color: #e53e3e' i],
+    [style*='color: #b91c1c' i],
+    [style*='color: #b3261e' i],
+    [style*='color: red' i],
+    [style*='rgb(239, 68, 68)'],
+    [style*='rgb(221, 51, 51)'],
+    [style*='rgb(220, 38, 38)']
+  ):hover,
+.swal2-container .swal2-popup .swal2-styled.swal2-deny:hover {
+  background-color: #8f1d17 !important;
+}
+
+.swal2-container .swal2-popup .swal2-styled.swal2-cancel {
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-background) !important;
+  color: var(--ui-foreground) !important;
+}
+
+.swal2-container .swal2-popup .swal2-styled.swal2-cancel:hover {
+  border-color: #d4d4d4;
+  background-color: var(--ui-accent) !important;
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  font-size: 1.375rem;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.swal2-container .swal2-popup .swal2-close:hover {
+  opacity: 1;
+  color: var(--ui-foreground);
+  background: transparent;
+}
+
+.swal2-container .swal2-popup .swal2-close:focus-visible {
+  box-shadow: 0 0 0 3px var(--ui-ring-50);
+}
+
+.swal2-container .swal2-popup:not(.swal2-toast) .swal2-footer {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1rem 0 0;
+  font-size: 0.875rem;
+  justify-content: flex-start;
+}
+
+.swal2-container .swal2-popup .swal2-timer-progress-bar {
+  height: 2px;
+}
+
+/* Icon -> crisp inline lucide glyph, no background box */
+.swal2-container .swal2-popup .swal2-icon {
+  --ui-icon-bg: transparent;
+  --ui-icon-fg: var(--ui-foreground);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: var(--ui-icon-bg);
+  color: var(--ui-icon-fg) !important;
+  animation: none !important;
+  zoom: 1;
+}
+
+.swal2-container .swal2-popup .swal2-icon[style*='display: none'] {
+  display: none !important;
+}
+
+.swal2-container .swal2-popup .swal2-icon > *,
+.swal2-container .swal2-popup .swal2-icon::after {
+  display: none !important;
+}
+
+.swal2-container .swal2-popup .swal2-icon::before {
+  content: '';
+  display: block;
+  position: static;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background-color: currentColor;
+  -webkit-mask: var(--ui-icon-glyph) center / contain no-repeat;
+  mask: var(--ui-icon-glyph) center / contain no-repeat;
+}
+
+.swal2-container .swal2-popup .swal2-icon.swal2-warning {
+  --ui-icon-fg: #d97706;
+  --ui-icon-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+.swal2-container .swal2-popup .swal2-icon.swal2-error {
+  --ui-icon-fg: var(--ui-destructive);
+  --ui-icon-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E");
+}
+
+.swal2-container .swal2-popup .swal2-icon.swal2-success {
+  --ui-icon-fg: #047857;
+  --ui-icon-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+
+.swal2-container .swal2-popup .swal2-icon.swal2-info {
+  --ui-icon-fg: var(--ui-primary);
+  --ui-icon-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+}
+
+.swal2-container .swal2-popup .swal2-icon.swal2-question {
+  --ui-icon-fg: var(--ui-primary);
+  --ui-icon-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+/* Desktop: crisp icon aligned with title line, description indented under title */
+@media (min-width: 640px) {
+  .swal2-container .swal2-popup:not(.swal2-toast):has(> .swal2-icon:not([style*='display: none'])) {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    row-gap: 0.375rem;
+    align-items: start;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast):has(> .swal2-icon:not([style*='display: none'])) .swal2-icon {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast):has(> .swal2-icon:not([style*='display: none'])) .swal2-title {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast):has(> .swal2-icon:not([style*='display: none'])) .swal2-html-container {
+    grid-column: 2;
+  }
+}
+
+/* Mobile: centred stack, full-width buttons with the action on top */
+@media (max-width: 639.98px) {
+  .swal2-container .swal2-popup:not(.swal2-toast) {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast) .swal2-title,
+  .swal2-container .swal2-popup:not(.swal2-toast) .swal2-html-container {
+    text-align: center;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast) .swal2-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast) .swal2-icon::before {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast) .swal2-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .swal2-container .swal2-popup:not(.swal2-toast) .swal2-actions .swal2-styled {
+    width: 100%;
+  }
+}
+
+/* ---------- Toast (SweetAlert2 toast -> Sonner) ---------- */
+
+.swal2-container .swal2-popup.swal2-toast {
+  width: 356px;
+  max-width: calc(100vw - 2rem);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  column-gap: 0.375rem;
+  align-items: center;
+  color: #172033;
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-icon {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.25rem 0 -0.125rem;
+  border-radius: 0;
+  background: transparent;
+  align-self: center;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-icon::before {
+  width: 1rem;
+  height: 1rem;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-icon.swal2-info,
+.swal2-container .swal2-popup.swal2-toast .swal2-icon.swal2-question {
+  --ui-icon-fg: var(--ui-primary);
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-title {
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #172033;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-html-container {
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #3f3f46;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-actions {
+  justify-content: flex-start;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+}
+
+.swal2-container .swal2-popup.swal2-toast .swal2-styled {
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.swal2-container.swal2-top-end .swal2-toast,
+.swal2-container.swal2-top-right .swal2-toast,
+.swal2-container.swal2-top .swal2-toast,
+.swal2-container.swal2-top-start .swal2-toast,
+.swal2-container.swal2-top-left .swal2-toast {
+  --ui-toast-from: -100%;
+}
+
+.swal2-container[class*='swal2-bottom'] .swal2-toast {
+  --ui-toast-from: 100%;
+}
+
+/* ---------- Checkbox (shadcn Checkbox) ---------- */
+
+input[type='checkbox'].ui-checkbox {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: 4px;
+  background: var(--ui-background);
+  box-shadow: var(--ui-shadow-xs);
+  cursor: pointer;
+  transition: box-shadow 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+input[type='checkbox'].ui-checkbox::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  background-color: var(--ui-primary-foreground);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(0);
+  transition: transform 0.1s ease-out;
+}
+
+input[type='checkbox'].ui-checkbox:checked {
+  border-color: var(--ui-primary);
+  background: var(--ui-primary);
+}
+
+input[type='checkbox'].ui-checkbox:checked::before {
+  transform: scale(1);
+}
+
+input[type='checkbox'].ui-checkbox:focus-visible {
+  outline: none;
+  border-color: var(--ui-ring);
+  box-shadow: 0 0 0 3px var(--ui-ring-50);
+}
+
+input[type='checkbox'].ui-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- Select (shadcn Select list on supporting browsers) ---------- */
+
+.ui-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.ui-select-wrap > .ui-select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  color: var(--ui-muted-foreground);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@supports (appearance: base-select) {
+  /* Every single-value select opens the shadcn Select list. */
+  select:not([multiple]):not([size]),
+  select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+
+  select:not([multiple]):not([size]) {
+    cursor: pointer;
+    align-items: center;
+  }
+
+  select:not([multiple]):not([size])::picker-icon {
+    content: '';
+    width: 1rem;
+    height: 1rem;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    background-color: currentColor;
+    opacity: 0.5;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.15s ease;
+  }
+
+  select:not([multiple]):not([size]):open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Pages that draw their own chevron. */
+  select.ui-select::picker-icon,
+  select.appearance-none::picker-icon {
+    display: none;
+  }
+
+  select:not([multiple]):not([size])::picker(select) {
+    margin-block: 0.25rem;
+    padding: 0.25rem;
+    min-width: anchor-size(width);
+    max-height: min(24rem, 50vh);
+    border: 1px solid var(--ui-border);
+    border-radius: 0.5rem;
+    background: var(--ui-background);
+    color: var(--ui-foreground);
+    box-shadow: var(--ui-shadow-md);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+    transition: opacity 0.15s ease-out, transform 0.15s ease-out, overlay 0.15s allow-discrete,
+      display 0.15s allow-discrete;
+  }
+
+  select:not([multiple]):not([size]):open::picker(select) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    select:not([multiple]):not([size]):open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+
+  select:not([multiple]):not([size]) option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.375rem 2rem 0.375rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    color: var(--ui-foreground);
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+  }
+
+  select:not([multiple]):not([size]) option:hover,
+  select:not([multiple]):not([size]) option:focus-visible {
+    outline: none;
+    background: var(--ui-primary-soft);
+    color: #161c48;
+  }
+
+  select:not([multiple]):not([size]) option:checked {
+    color: var(--ui-primary);
+    font-weight: 500;
+  }
+
+  select:not([multiple]):not([size]) option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  select:not([multiple]):not([size]) option::checkmark {
+    position: absolute;
+    right: 0.5rem;
+    content: '\2713';
+    font-size: 0.75rem;
+  }
+
+  select:not([multiple]):not([size]) optgroup {
+    padding: 0.25rem 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ui-muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    select:not([multiple]):not([size])::picker(select),
+    select:not([multiple]):not([size])::picker-icon {
+      transition: none;
+    }
+  }
+}
+
+/* ---------- Native form controls (global, lowest priority) ---------- */
+
+:where(input[type='checkbox'], input[type='radio'], input[type='range'], progress) {
+  accent-color: var(--ui-primary);
+}
+
+:where(input, select, textarea) {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+:where(input, select, textarea, button):disabled {
+  cursor: not-allowed;
+}
+
+:where(input[type='date'], input[type='datetime-local'], input[type='month'], input[type='time'], input[type='week'])::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  border-radius: 0.25rem;
+  padding: 0.125rem;
+  opacity: 0.5;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+:where(input[type='date'], input[type='datetime-local'], input[type='month'], input[type='time'], input[type='week'])::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background-color: var(--ui-accent);
+}
+
+/* shadcn Progress: h-2, primary/20 track, primary indicator */
+:where(progress) {
+  height: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: rgb(29 37 96 / 0.15);
+}
+
+:where(progress)::-webkit-progress-bar {
+  background-color: rgb(29 37 96 / 0.15);
+  border-radius: 999px;
+}
+
+:where(progress)::-webkit-progress-value {
+  background-color: var(--ui-primary);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+:where(progress)::-moz-progress-bar {
+  background-color: var(--ui-primary);
+  border-radius: 999px;
+}
+
+:where(button, a, summary, [role='button'], [tabindex]):focus-visible {
+  outline: 3px solid var(--ui-ring-50);
+  outline-offset: 1px;
+}
+
+::selection {
+  background-color: rgb(29 37 96 / 0.15);
+}
+
+/* The sign-in pages keep the colors they had before the IMS redesign. */
+.old-sign-in {
+  --ui-primary: #1d4ed8;
+  --ui-ring: #3b82f6;
+  --ui-ring-50: rgb(59 130 246 / 0.25);
+}
+
+.old-sign-in ::selection {
+  background-color: rgb(29 78 216 / 0.15);
+}
+
+/* ---------- Scrollbars ---------- */
+
+:where(html, body, div, ul, ol, table, tbody, textarea, aside, nav, main, section) {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+}
+
+/* ---------- Date field (calendar opens from ui/DatePickerHost) ---------- */
+
+@media (pointer: fine) {
+  input[type='date'] {
+    padding-inline-end: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+    cursor: pointer;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  /* Fields that already draw their own icon on the left. */
+  input[type='date'][class*='pl-'] {
+    background-image: none;
+    padding-inline-end: 0.75rem;
+  }
+
+  input[type='date']:disabled {
+    cursor: not-allowed;
+  }
+}
+
+input[type='date']::-webkit-datetime-edit-fields-wrapper {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='date']::-webkit-datetime-edit-month-field:focus,
+input[type='date']::-webkit-datetime-edit-day-field:focus,
+input[type='date']::-webkit-datetime-edit-year-field:focus {
+  background-color: rgb(15 23 42 / 0.08);
+  color: inherit;
+  border-radius: 0.25rem;
+}

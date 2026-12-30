@@ -1,0 +1,8 @@
+/* A few source utility classes, scoped to the kit (no Tailwind requirement). */
+.ds .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border-width:0; }
+.ds .truncate { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ds .min-w-0 { min-width:0; }
+.ds .justify-center { justify-content:center; }
+.ds :where(button,input,select,textarea) { font-family:inherit; }
+.ims-toast-info { flex-shrink:0; color:var(--theme-brand-text,#1d2560); }
+.ims-toast-warning { flex-shrink:0; color:#8a5a00; }

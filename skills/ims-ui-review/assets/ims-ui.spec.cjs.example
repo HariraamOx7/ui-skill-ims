@@ -1,0 +1,26 @@
+const { test, expect } = require('@playwright/test');
+
+// Replace the gallery case with stable module routes and unique ready markers.
+const pages = [
+  { id: 'gallery', path: '/', ready: '.ds-masthead .ds-title', title: 'NEC IMS UI Kit' },
+];
+
+for (const pageCase of pages) {
+  for (const width of [375, 768, 1280, 1440, 1920]) {
+    test(`${pageCase.id} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width < 768 ? 812 : 960 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(pageCase.path);
+      const marker = page.locator(pageCase.ready);
+      await expect(marker).toBeVisible();
+      await expect(marker).toHaveText(pageCase.title);
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      const overflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect.soft(overflow, 'Horizontal page overflow in CSS pixels').toBeLessThanOrEqual(1);
+      await expect(page).toHaveScreenshot(`${pageCase.id}-${width}.png`, {
+        fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css',
+      });
+    });
+  }
+}
