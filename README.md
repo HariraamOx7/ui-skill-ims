@@ -12,7 +12,6 @@ cd ui-skill-ims
 node setup-ims.cjs --global
 ```
 
-**Already cloned or downloaded the ZIP?** Open the folder containing `setup-ims.cjs` and run only the last command. No `npm install` is needed for the skill. The installer copies the guide, checklist and test template to your personal skill folders. It leaves project dependencies unchanged.
 
 ## Try a review
 
